@@ -1,0 +1,746 @@
+# =============================================================================
+# Creative Planner Tasks Configuration
+# =============================================================================
+# Regra 80/20: 80% do esforco vai para Task design!
+# Cada task tem description detalhada e expected_output preciso.
+# =============================================================================
+
+# =============================================================================
+# FASE 2: RESEARCH SPRINT (Paralelo)
+# =============================================================================
+
+trend_research_task:
+  description: >
+    Pesquise tendencias atuais relevantes para a campanha de {product_name}
+    no segmento {target_audience}.
+
+    FONTES A CONSULTAR:
+    - TikTok Creative Center / Top Ads
+    - Instagram Reels trends
+    - YouTube Shorts trending
+    - Google Trends para termos relacionados
+    - Trending sounds e formatos
+
+    ANALISE:
+    1. Formatos de video que estao performando (POV, storytime, duets, etc.)
+    2. Tons de voz que ressoam (autenticidade, humor, drama, educacional)
+    3. Esteticas visuais em alta (lo-fi, polished, text-heavy, etc.)
+    4. Micro-tendencias emergentes vs. tendencias ja saturadas
+    5. Alertas: formatos/tons a EVITAR (ja viraram meme negativo, etc.)
+
+    CONTEXTO DA CAMPANHA:
+    - Objetivo: {objective}
+    - Plataformas: {platforms}
+    - Budget de producao: {production_budget}
+  expected_output: >
+    Relatorio de Tendencias em markdown contendo:
+
+    ## Sinais de Tendencia
+    - 3-5 tendencias relevantes com exemplos especificos
+    - Para cada: descricao, relevancia para a campanha, longevidade estimada
+
+    ## Formatos Recomendados
+    - 2-3 formatos de video mais promissores com justificativa
+
+    ## Alertas de Fadiga
+    - Formatos/tons/esteticas a evitar e por que
+
+    ## Oportunidades de Timing
+    - Eventos, datas, momentos culturais a considerar
+
+    ## Recomendacao Geral
+    - 1 paragrafo sintetizando a direcao recomendada
+  agent: trend_hunter
+
+competitive_research_task:
+  description: >
+    Faca teardown de criativos de 3-5 concorrentes de {product_name}
+    no segmento de {target_audience}.
+
+    METODOLOGIA DE TEARDOWN (para cada criativo):
+    1. GANCHO: Primeiros 3 segundos - qual a mecanica? Pergunta, afirmacao,
+       choque, curiosidade?
+    2. ESTRUTURA: Qual framework de persuasao? (PAS, AIDA, BAB, HSO)
+    3. PROVA: Como constroem credibilidade? Testemunhos, dados, autoridade?
+    4. RITMO: Cadencia visual e verbal, duracao dos beats
+    5. CTA: Qual abordagem? Urgencia, beneficio, curiosidade, escassez?
+    6. PRODUCAO: Nivel de polimento, UGC vs. produzido, recursos visuais
+
+    ANALISE COMPETITIVA:
+    - Patterns que todos estao usando (saturacao)
+    - Gaps/white spaces que ninguem esta explorando
+    - Posicionamento comparativo: onde {product_name} pode se diferenciar
+
+    CONCORRENTES A ANALISAR: {competitor_references}
+  expected_output: >
+    Relatorio de Inteligencia Competitiva em markdown contendo:
+
+    ## Teardowns Individuais
+    Para cada concorrente analisado:
+    - Nome/identificacao do criativo
+    - Tabela: Gancho | Estrutura | Prova | CTA | Producao
+    - O que funciona bem
+    - Pontos fracos/oportunidades
+
+    ## Patterns de Categoria
+    - Elementos que todos usam (risco de fadiga)
+    - Elementos diferenciadores dos top performers
+
+    ## White Spaces Identificados
+    - 2-3 oportunidades criativas nao exploradas pelos concorrentes
+
+    ## Recomendacoes de Posicionamento
+    - Como {product_name} pode se diferenciar
+  agent: competitive_analyst
+
+performance_analysis_task:
+  description: >
+    Analise a performance historica de criativos de {product_name}
+    para extrair insights acionaveis.
+
+    DADOS A ANALISAR:
+    - Criativos anteriores que performaram bem: {previous_winners}
+    - Criativos que nao funcionaram: {previous_losers}
+
+    METRICAS A CONSIDERAR:
+    1. Thumb-stop rate / Hook rate (primeiros 3s)
+    2. Watch time / Retention curves
+    3. CTR (Click-through rate)
+    4. CVR (Conversion rate)
+    5. CAC (Custo de aquisicao)
+    6. ROAS (se disponivel)
+
+    ANALISE DE PATTERNS:
+    - Elementos comuns nos top performers
+    - Elementos comuns nos underperformers
+    - Sinais de fadiga criativa (quando assets comecaram a decair)
+    - Variacoes que geraram lifts significativos
+
+    BENCHMARKS:
+    - Comparar com benchmarks do setor se disponiveis
+  expected_output: >
+    Relatorio de Performance Analytics em markdown contendo:
+
+    ## Resumo Executivo
+    - 3-5 insights principais em bullet points
+
+    ## Analise de Top Performers
+    - Lista dos melhores criativos com metricas
+    - Elementos comuns identificados (tabela)
+
+    ## Analise de Underperformers
+    - O que nao funcionou e por que (hipoteses)
+
+    ## Patterns de Fadiga
+    - Sinais de declinio identificados
+    - Lifecycle medio dos criativos
+
+    ## Recomendacoes Data-Driven
+    - Elementos a replicar
+    - Elementos a evitar
+    - Hipoteses a testar
+
+    ## Limitacoes dos Dados
+    - O que os dados NAO nos dizem
+  agent: data_analyst
+
+# =============================================================================
+# DEBATE 1: DIAGNOSTICO INICIAL
+# (Tasks para cada agente apresentar sua perspectiva)
+# =============================================================================
+
+debate1_trend_perspective_task:
+  description: >
+    Apresente sua perspectiva sobre o contexto de mercado para a campanha
+    de {product_name} baseado em sua pesquisa de tendencias.
+
+    ESTRUTURA DA APRESENTACAO:
+    1. Sua leitura do momento: O que o mercado esta pedindo?
+    2. Oportunidades identificadas: Onde ha espaco para {product_name}?
+    3. Riscos e alertas: O que evitar?
+    4. Recomendacoes: Direcao que voce defende
+
+    Seja assertivo. Defenda sua perspectiva. O objetivo nao e consenso
+    facil, mas debate produtivo.
+  expected_output: >
+    Apresentacao de perspectiva estruturada:
+
+    ## Minha Leitura do Momento
+    - Sintese em 2-3 paragrafos
+
+    ## Oportunidades que Vejo
+    - 3-5 oportunidades ranqueadas por potencial
+
+    ## Alertas e Riscos
+    - 2-3 riscos que a equipe deve considerar
+
+    ## Minha Recomendacao
+    - Direcao que defendo e por que
+  agent: trend_hunter
+
+debate1_competitive_perspective_task:
+  description: >
+    Apresente sua perspectiva competitiva para a campanha de {product_name}
+    baseado em seus teardowns.
+
+    ESTRUTURA:
+    1. Panorama competitivo: O que os concorrentes estao fazendo?
+    2. Saturacao vs. Oportunidade: Onde ha espaco?
+    3. Posicionamento recomendado: Como {product_name} deve se diferenciar?
+
+    Confronte a perspectiva do Trend Hunter se necessario.
+    Traga evidencias dos seus teardowns.
+  expected_output: >
+    Apresentacao de perspectiva competitiva:
+
+    ## Panorama Competitivo
+    - Resumo do que os concorrentes estao fazendo
+
+    ## Saturacao Identificada
+    - Elementos que TODOS usam (risco)
+
+    ## Oportunidades de Diferenciacao
+    - White spaces identificados
+
+    ## Posicionamento Recomendado
+    - Como {product_name} deve se posicionar
+  agent: competitive_analyst
+
+debate1_data_perspective_task:
+  description: >
+    Apresente sua perspectiva baseada em dados historicos para a campanha
+    de {product_name}.
+
+    ESTRUTURA:
+    1. O que os dados nos ensinam: Patterns de sucesso e fracasso
+    2. Fundamentos que funcionam: Elementos a manter
+    3. Hipoteses a testar: O que ainda nao sabemos
+    4. Alertas baseados em dados: Riscos quantificaveis
+
+    Questione ideias que nao tenham suporte em dados.
+    Mas tambem reconheca as limitacoes dos dados.
+  expected_output: >
+    Apresentacao de perspectiva data-driven:
+
+    ## O Que os Dados Mostram
+    - Insights principais com numeros
+
+    ## Fundamentos Comprovados
+    - Elementos que consistentemente funcionam
+
+    ## Gaps de Conhecimento
+    - O que os dados NAO nos dizem
+    - Hipoteses que precisam de teste
+
+    ## Alertas Quantitativos
+    - Riscos baseados em metricas
+  agent: data_analyst
+
+# =============================================================================
+# FASE 3: DEFINICAO ESTRATEGICA
+# =============================================================================
+
+strategic_directions_task:
+  description: >
+    Proponha 2-3 direcoes estrategicas distintas para a campanha de
+    {product_name} baseado no diagnostico consolidado.
+
+    PARA CADA DIRECAO, DEFINA:
+    1. CONCEITO: Nome/tema central da direcao
+    2. PUBLICO PRIORIZADO: Qual segmento de {target_audience} focar
+    3. PROMESSA CENTRAL: Uma frase que sintetiza o que prometemos
+    4. BARREIRA A SUPERAR: Qual objecao/friccao do publico atacamos
+    5. EMOCAO DOMINANTE: O que queremos que sintam
+    6. FRAMEWORK: Qual estrutura de persuasao usar (PAS, AIDA, BAB, HSO)
+    7. RISCO: O que pode dar errado nessa abordagem
+
+    As direcoes devem ser genuinamente diferentes, nao variacoes cosmeticas.
+
+    CONTEXTO DO BRIEF:
+    - Objetivo: {objective}
+    - Plataformas: {platforms}
+    - Tom da marca: {brand_voice}
+    - Claims aprovados: {approved_claims}
+  expected_output: >
+    Documento de Direcoes Estrategicas em markdown:
+
+    ## Direcao 1: [Nome]
+    - Conceito: [descricao em 1-2 frases]
+    - Publico: [segmento especifico]
+    - Promessa: [uma frase poderosa]
+    - Barreira: [objecao a superar]
+    - Emocao: [emocao dominante]
+    - Framework: [nome do framework]
+    - Risco: [o que pode falhar]
+    - Por que pode funcionar: [justificativa]
+
+    ## Direcao 2: [Nome]
+    [mesma estrutura]
+
+    ## Direcao 3: [Nome]
+    [mesma estrutura]
+
+    ## Comparativo
+    Tabela comparando as 3 direcoes em dimensoes-chave
+
+    ## Recomendacao Inicial
+    Qual direcao voce, como strategist, recomenda e por que
+  agent: creative_strategist
+
+creative_spec_task:
+  description: >
+    Crie o Creative Spec detalhado para cada roteiro planejado, baseado
+    na direcao estrategica escolhida.
+
+    QUANTIDADE DE ROTEIROS: {num_scripts_requested}
+
+    PARA CADA CREATIVE SPEC, DEFINA:
+    1. script_id: Identificador unico (ex: "script_01_curiosity")
+    2. target_audience: Descricao especifica do publico deste roteiro
+    3. core_promise: A promessa central em UMA frase
+    4. proof_credibility: Elemento que sustenta a promessa
+    5. friction_to_overcome: Objecao/barreira do publico a superar
+    6. dominant_emotion: Emocao que queremos evocar
+    7. framework: Framework utilizado (PAS, AIDA, BAB, HSO)
+    8. hypothesis: O que estamos TESTANDO com este roteiro
+    9. primary_kpi: Metrica primaria de sucesso
+    10. secondary_kpi: Metrica secundaria
+
+    Os roteiros devem testar hipoteses diferentes, nao apenas variacoes
+    de copy. Cada um deve atacar um angulo ou publico distinto.
+  expected_output: >
+    Lista de Creative Specs em formato estruturado:
+
+    ## CREATIVE SPEC #1
+    - script_id: [identificador]
+    - target_audience: [descricao]
+    - core_promise: [uma frase]
+    - proof_credibility: [elemento de prova]
+    - friction_to_overcome: [objecao]
+    - dominant_emotion: [emocao]
+    - framework: [nome]
+    - hypothesis: [o que testamos]
+    - primary_kpi: [metrica]
+    - secondary_kpi: [metrica]
+
+    [Repetir para cada roteiro]
+
+    ## Matriz de Hipoteses
+    Tabela mostrando como cada roteiro testa algo diferente
+  agent: creative_strategist
+
+# =============================================================================
+# FASE 4: CRIACAO DE ROTEIROS
+# =============================================================================
+
+script_creation_task:
+  description: >
+    Crie o roteiro completo para {script_id} seguindo o Creative Spec.
+
+    CREATIVE SPEC:
+    - Publico: {target_audience}
+    - Promessa: {core_promise}
+    - Prova: {proof_credibility}
+    - Friccao: {friction_to_overcome}
+    - Emocao: {dominant_emotion}
+    - Framework: {framework}
+
+    ESTRUTURA DO ROTEIRO:
+    1. GANCHO (0-3 segundos): Pare o scroll. Crie curiosidade imediata.
+    2. CORPO (3-20 segundos): Desenvolva usando o framework. Construa tensao.
+    3. CTA (ultimos 3-5 segundos): Chamada para acao clara e compelente.
+
+    CONSTRAINTS:
+    - Duracao maxima: {max_duration_seconds} segundos
+    - Tom de voz: {brand_voice}
+    - Palavras a usar: {words_to_use}
+    - Palavras a evitar: {words_to_avoid}
+    - Claims permitidos: {approved_claims}
+
+    PRINCIPIOS:
+    - Escreva para ser FALADO, nao lido
+    - Use linguagem concreta, nao abstrata
+    - Crie RITMO - frases curtas, pausas estrategicas
+    - O gancho deve funcionar SEM contexto
+  expected_output: >
+    Roteiro completo em formato estruturado:
+
+    ## ROTEIRO: {script_id}
+
+    ### GANCHO (0-3s)
+    [Texto exato do gancho]
+
+    ### CORPO
+    [Texto completo do corpo, com marcacoes de beat se necessario]
+
+    ### CTA
+    [Texto exato do CTA]
+
+    ---
+
+    ### NOTAS DE DIRECAO
+    - Tom: [como deve ser entregue]
+    - Ritmo: [cadencia, pausas]
+    - Energia: [nivel de intensidade]
+
+    ### WORD COUNT
+    - Total: [X palavras]
+    - Estimativa de duracao: [X segundos]
+  agent: copywriter
+
+hook_variations_task:
+  description: >
+    Crie {max_hook_variations} variacoes de gancho para o roteiro {script_id}.
+
+    GANCHO ORIGINAL:
+    {original_hook}
+
+    CADA VARIACAO DEVE:
+    1. Testar uma MECANICA diferente de gancho:
+       - Pergunta provocativa
+       - Afirmacao chocante
+       - Curiosidade gap
+       - Identificacao ("Voce que...")
+       - Contrarian take
+       - Statement of pain
+
+    2. Manter a essencia da mensagem mas mudar a ABORDAGEM
+
+    3. Ter justificativa clara de por que testar
+
+    NAO FACA:
+    - Variacoes cosmeticas (trocar uma palavra)
+    - Variacoes que mudam o publico-alvo
+    - Variacoes que exigem contexto diferente
+  expected_output: >
+    Lista de variacoes de gancho:
+
+    ## GANCHO ORIGINAL
+    [texto]
+
+    ## VARIACAO A: [tipo de mecanica]
+    - Texto: [gancho completo]
+    - Mecanica: [pergunta/afirmacao/curiosidade/etc.]
+    - Por que testar: [justificativa de 1-2 frases]
+
+    ## VARIACAO B: [tipo de mecanica]
+    [mesma estrutura]
+
+    ## VARIACAO C: [tipo de mecanica]
+    [mesma estrutura]
+
+    ## MATRIZ DE TESTE
+    Tabela: Variacao | Mecanica | Hipotese | KPI alvo
+  agent: copywriter
+
+cta_variations_task:
+  description: >
+    Crie {max_cta_variations} variacoes de CTA para o roteiro {script_id}.
+
+    CTA ORIGINAL:
+    {original_cta}
+
+    CADA VARIACAO DEVE TESTAR UMA ABORDAGEM DIFERENTE:
+    - Urgencia: "Agora", "Hoje", "Ultimas vagas"
+    - Beneficio direto: Foco no que ganha
+    - Curiosidade: "Descubra como..."
+    - Social proof: "Junte-se a X pessoas"
+    - Baixa friccao: "So clicar", "Sem compromisso"
+    - Perda/FOMO: O que perde se nao agir
+
+    MANTENHA:
+    - Alinhamento com o tom do roteiro
+    - Clareza da acao desejada
+  expected_output: >
+    Lista de variacoes de CTA:
+
+    ## CTA ORIGINAL
+    [texto]
+
+    ## VARIACAO A: [tipo - urgencia/beneficio/etc.]
+    - Texto: [CTA completo]
+    - Abordagem: [descricao]
+    - Por que testar: [justificativa]
+
+    ## VARIACAO B: [tipo]
+    [mesma estrutura]
+
+    ## VARIACAO C: [tipo]
+    [mesma estrutura]
+  agent: copywriter
+
+# =============================================================================
+# FASE 5: STORYBOARDING
+# =============================================================================
+
+storyboard_creation_task:
+  description: >
+    Crie o storyboard completo para o roteiro {script_id}.
+
+    ROTEIRO:
+    {script_content}
+
+    SPECS DA PLATAFORMA:
+    - Plataforma primaria: {primary_platform}
+    - Aspect ratio: {aspect_ratio}
+    - Duracao: {duration_seconds} segundos
+
+    PARA CADA BEAT, DEFINA:
+    1. Timestamp (inicio-fim)
+    2. Nome da secao (GANCHO, PROBLEMA, SOLUCAO, CTA, etc.)
+    3. Descricao visual detalhada da cena
+    4. Texto de overlay/legenda (se houver) + posicao
+    5. Audio (voz, musica, som)
+    6. Nota de producao (como executar)
+
+    CONSIDERACOES:
+    - Safe zones das plataformas (onde nao colocar texto)
+    - Transicoes entre beats
+    - Ritmo visual que suporta o ritmo verbal
+    - Viabilidade com budget {production_budget}
+  expected_output: >
+    Storyboard completo em markdown:
+
+    ## STORYBOARD: {script_id}
+
+    ### INFORMACOES GERAIS
+    - Duracao total: [X segundos]
+    - Plataforma: [nome]
+    - Aspect ratio: [formato]
+    - Complexidade de producao: [baixa/media/alta]
+
+    ### BEAT 1: GANCHO [00:00 - 00:03]
+    - **Visual**: [descricao detalhada]
+    - **Overlay**: "[texto]" - Posicao: [top/center/bottom]
+    - **Audio**: [voz/musica/som]
+    - **Producao**: [como executar]
+
+    [Repetir para cada beat]
+
+    ### SHOT LIST
+    1. [Tipo] - [Descricao] - [Equipamento]
+    2. ...
+
+    ### B-ROLL NECESSARIO
+    - [item 1]
+    - [item 2]
+
+    ### SAFE ZONES CHECK
+    - TikTok: [status]
+    - Instagram: [status]
+    - YouTube: [status]
+  agent: visual_storyteller
+
+visual_initial_variations_task:
+  description: >
+    Crie 2 variacoes de visual inicial (primeiro frame/thumbnail)
+    para o roteiro {script_id}.
+
+    O visual inicial e CRITICO para:
+    - Thumbnail em feeds
+    - Primeiro frame antes do play
+    - Preview em recomendacoes
+
+    CADA VARIACAO DEVE:
+    1. Comunicar a promessa VISUALMENTE
+    2. Gerar curiosidade sem revelar tudo
+    3. Ser legivel em tamanho pequeno
+    4. Ter elemento humano quando possivel
+
+    STORYBOARD DE REFERENCIA:
+    {storyboard_reference}
+  expected_output: >
+    Variacoes de visual inicial:
+
+    ## OPCAO A
+    - Descricao: [visual detalhado]
+    - Conceito de thumbnail: [como funcionaria como thumb]
+    - Por que pode funcionar: [justificativa]
+
+    ## OPCAO B
+    - Descricao: [visual detalhado]
+    - Conceito de thumbnail: [como funcionaria como thumb]
+    - Por que pode funcionar: [justificativa]
+
+    ## RECOMENDACAO
+    Qual opcao testar primeiro e por que
+  agent: visual_storyteller
+
+# =============================================================================
+# FASE 6: MATRIZ DE TESTES
+# =============================================================================
+
+testing_matrix_task:
+  description: >
+    Construa a matriz de testes criativos completa para a campanha.
+
+    ROTEIROS DISPONIVEIS:
+    {scripts_summary}
+
+    VARIACOES DISPONIVEIS:
+    - Ganchos: {hook_variations_summary}
+    - CTAs: {cta_variations_summary}
+    - Visuais iniciais: {visual_variations_summary}
+
+    PRINCIPIOS DA MATRIZ:
+    1. Cada teste deve isolar UMA variavel
+    2. Cada teste deve ter hipotese explicita
+    3. Definir tamanho de amostra minimo para significancia
+    4. Priorizar testes de maior impacto potencial
+
+    ESTRUTURA POR TESTE:
+    - test_id
+    - combinacao (quais variaveis)
+    - roteiro_base
+    - hipotese: "Acreditamos que X porque Y. Se certo, veremos Z."
+    - primary_kpi
+    - secondary_kpi
+    - criterio_sucesso (threshold)
+    - amostra_minima
+
+    LIMITACAO: Maximo de {max_tests} testes na matriz.
+  expected_output: >
+    Matriz de Testes Criativos:
+
+    ## DIMENSOES DE TESTE
+    1. [Dimensao] - Variantes: [A, B, C]
+    2. [Dimensao] - Variantes: [A, B]
+
+    ## TESTES PRIORITARIOS
+
+    ### TESTE #1
+    - test_id: [identificador]
+    - combinacao: [Hook A + CTA B + Visual A]
+    - roteiro_base: [script_id]
+    - hipotese: "Acreditamos que [X] porque [Y]. Se certo, veremos [Z]."
+    - primary_kpi: [metrica]
+    - secondary_kpi: [metrica]
+    - criterio_sucesso: [threshold, ex: +15% vs. controle]
+    - amostra_minima: [numero]
+
+    [Repetir para cada teste]
+
+    ## SEQUENCIAMENTO
+    1. Testar primeiro: [quais] - Porque: [razao]
+    2. Depois: [quais] - Depende de: [resultado anterior]
+
+    ## ARVORE DE DECISAO
+    - Se Teste #1 vencer com [resultado], entao [acao]
+    - Se Teste #1 perder, entao [acao]
+  agent: creative_strategist
+
+# =============================================================================
+# FASE 7: QA & COMPLIANCE
+# =============================================================================
+
+qa_review_task:
+  description: >
+    Faca a revisao de QA & Compliance de todos os roteiros e storyboards.
+
+    MATERIAIS A REVISAR:
+    {all_scripts_and_storyboards}
+
+    CHECKLIST DE REVISAO:
+
+    1. CLAIMS E PROMESSAS
+    - Todos os claims sao verificaveis?
+    - Ha promessas que exigem disclaimers?
+    - Estamos usando apenas claims aprovados: {approved_claims}?
+
+    2. COMPLIANCE DE PLATAFORMA
+    - Atende guidelines do TikTok/Meta/YouTube?
+    - Ha conteudo que pode ser limitado (saude, financeiro, etc.)?
+    - Safe zones estao respeitadas?
+
+    3. MARCA E TOM
+    - Tom esta alinhado com {brand_voice}?
+    - Palavras proibidas {words_to_avoid} foram evitadas?
+    - Representacao de marca esta correta?
+
+    4. RISCOS ESPECIFICOS
+    - Ha riscos de associacoes indesejadas?
+    - Representatividade adequada?
+    - Riscos de conteudo gerado por IA identificados?
+
+    PARA CADA FLAG:
+    - Severidade: info / warning / critical
+    - Localizacao exata
+    - Recomendacao de correcao
+  expected_output: >
+    Relatorio de QA & Compliance:
+
+    ## RESUMO EXECUTIVO
+    - Total de itens revisados: [X]
+    - Flags criticos: [X]
+    - Warnings: [X]
+    - Infos: [X]
+    - Status: [APROVADO / REQUER REVISAO / REQUER REVISAO HUMANA]
+
+    ## FLAGS IDENTIFICADOS
+
+    ### FLAG #1 [SEVERITY: critical/warning/info]
+    - Categoria: [claims/platform/brand/ai_content]
+    - Localizacao: [script_id ou storyboard_id]
+    - Descricao: [o problema]
+    - Recomendacao: [como corrigir]
+
+    [Repetir para cada flag]
+
+    ## ITENS APROVADOS
+    - [lista de itens sem problemas]
+
+    ## DECISOES PENDENTES
+    - [itens que requerem decisao humana]
+  agent: qa_guardian
+
+# =============================================================================
+# FASE 8: EMPACOTAMENTO FINAL
+# =============================================================================
+
+executive_summary_task:
+  description: >
+    Compile o sumario executivo da campanha, documentando todas as decisoes,
+    riscos e recomendacoes.
+
+    MATERIAIS PARA SINTETIZAR:
+    - Brief original: {brief_summary}
+    - Direcao estrategica escolhida: {chosen_direction}
+    - Roteiros produzidos: {scripts_summary}
+    - Storyboards: {storyboards_summary}
+    - Matriz de testes: {testing_matrix_summary}
+    - Flags de QA: {qa_flags_summary}
+    - Debates e divergencias: {debate_history}
+
+    ESTRUTURA DO SUMARIO:
+    1. Visao geral da campanha
+    2. Decisoes estrategicas tomadas (com racional)
+    3. Riscos identificados e mitigacoes
+    4. Opinioes divergentes da equipe (se houver)
+    5. Recomendacoes
+    6. Proximos passos
+  expected_output: >
+    Sumario Executivo:
+
+    ## VISAO GERAL
+    [2-3 paragrafos sobre a campanha]
+
+    ## DECISOES ESTRATEGICAS
+    1. [Decisao] - Racional: [justificativa]
+    2. [Decisao] - Racional: [justificativa]
+
+    ## RISCOS E MITIGACOES
+    | Risco | Severidade | Mitigacao |
+    |-------|------------|-----------|
+    | ... | ... | ... |
+
+    ## OPINIOES DIVERGENTES
+    [Se houver, documentar votos vencidos e justificativas]
+
+    ## RECOMENDACOES
+    1. [Recomendacao 1]
+    2. [Recomendacao 2]
+
+    ## PROXIMOS PASSOS
+    1. [Passo imediato]
+    2. [Passo seguinte]
+  agent: creative_director
